@@ -1,0 +1,9 @@
+.git/
+.github/
+.env
+vendor/bundle/
+tmp/
+test/
+tools/
+deploy/
+README.md

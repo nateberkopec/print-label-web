@@ -1,0 +1,10 @@
+AllCops:
+  NewCops: disable
+  TargetRubyVersion: 4.0
+  Exclude:
+    - "vendor/**/*"
+    - "tools/check_dead_code.rb"
+
+Metrics/PerceivedComplexity:
+  Enabled: true
+  Max: 8

@@ -1,0 +1,1 @@
+/Users/nateberkopec/.agents/skills/dev-env-setup/scripts/check_dead_code.rb

@@ -1,0 +1,4 @@
+ruby_version: 4.0
+ignore:
+  - "vendor/**/*"
+  - "tools/check_dead_code.rb"

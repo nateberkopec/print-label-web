@@ -1,0 +1,69 @@
+[env]
+_.file = ".env"
+BUNDLE_PATH = "vendor/bundle"
+
+[tools]
+ruby = "4.0"
+jactionlint = "2.2.0"
+
+[deps.bundler]
+auto = true
+
+[tasks.test]
+description = "Run the test suite"
+sources = ["**/*.rb", "views/**/*", "test/**/*", "lib/**/*"]
+run = "bundle exec rake test"
+
+[tasks.lint]
+description = "Run all lint checks"
+depends = [
+  "lint:standard",
+  "lint:complexity",
+  "lint:dead-code",
+  "lint:flog",
+  "lint:flay",
+  "lint:secrets",
+  "lint:actions",
+]
+
+[tasks."lint:standard"]
+description = "Run standardrb"
+sources = ["**/*.rb", ".standard.yml"]
+run = "bundle exec standardrb"
+
+[tasks."lint:complexity"]
+description = "Run Ruby complexity checks"
+sources = ["**/*.rb", ".rubocop.yml"]
+run = "bundle exec rubocop --only Metrics/PerceivedComplexity"
+
+[tasks."lint:dead-code"]
+description = "Check for dead Ruby methods"
+sources = ["**/*.rb", "**/*.rake", "bin/*", "Rakefile", ".debride-whitelist", "tools/check_dead_code.rb"]
+run = "ruby tools/check_dead_code.rb"
+
+[tasks."lint:flog"]
+description = "Run flog complexity checks"
+sources = ["**/*.rb", "Rakefile"]
+run = "bundle exec rake flog"
+
+[tasks."lint:flay"]
+description = "Run flay duplication checks"
+sources = ["**/*.rb", "Rakefile"]
+run = "bundle exec rake flay"
+
+[tasks."lint:secrets"]
+description = "Scan working tree for hardcoded secrets"
+run = "gitleaks dir --redact=75 --no-banner --no-color --max-target-megabytes 5 ."
+
+[tasks."lint:actions"]
+description = "Check GitHub Actions workflows"
+sources = [".github/workflows/*.yml", ".github/workflows/*.yaml", ".github/jactionlint.yaml"]
+run = "jactionlint --strict-exit"
+
+[tasks.serve]
+description = "Start development server"
+run = "bin/serve"
+
+[tasks.build]
+description = "Build Docker image locally"
+run = "docker build -t print-label-web:local ."

@@ -1,0 +1,6 @@
+self-hosted-runner:
+  labels:
+    - print-label-web-ci
+    - linux
+    - arm64
+    - x64

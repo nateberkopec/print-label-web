@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Label Printer</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="studio">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Label Printer</h1>
+        <p class="subtitle">Brother PT-P900W</p>
+      </div>
+      <div class="printer-status" id="printer-status" data-state="checking" title="Printer address: <%= @printer_ip %>">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text"><%= @dry_run ? "Dry run mode" : "Checking printer…" %></span>
+      </div>
+    </header>
+
+    <section class="tape-bed" aria-label="Live label preview">
+      <div class="tape-bed-header">
+        <span id="preview-meta" class="preview-meta">12mm tape</span>
+        <span id="preview-spinner" class="preview-spinner" hidden>Updating…</span>
+      </div>
+      <div class="tape-stage" id="tape-stage">
+        <div class="tape-empty" id="tape-empty">
+          Type a label below or upload an image to see the exact print preview.
+        </div>
+        <div class="tape-list" id="tape-list" hidden></div>
+      </div>
+      <div class="preview-error" id="preview-error" role="alert" hidden></div>
+    </section>
+
+    <form class="controls" id="label-form" novalidate>
+      <div class="mode-bar" role="tablist" aria-label="Label type">
+        <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="text">Text</button>
+        <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="image">Image</button>
+      </div>
+
+      <div class="panel" id="panel-text">
+        <div class="field">
+          <label for="label-text">Label text</label>
+          <textarea
+            id="label-text"
+            name="text"
+            rows="3"
+            placeholder="Olive oil&#10;Soy sauce&#10;Sesame oil"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+          <p class="hint">Put each label on its own line to print a batch with auto-cut between them.</p>
+        </div>
+
+        <div class="field">
+          <label>Font</label>
+          <div class="font-grid" role="radiogroup" aria-label="Font">
+            <% @fonts.each_with_index do |font, idx| %>
+              <label class="font-option">
+                <input type="radio" name="font" value="<%= font.id %>" <%= idx == 0 ? "checked" : "" %>>
+                <span class="font-card">
+                  <span class="font-name"><%= font.name %></span>
+                  <span class="font-sample" data-font="<%= font.id %>"><%= font.sample %></span>
+                </span>
+              </label>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-image" hidden>
+        <div class="field">
+          <label for="image-input">Image</label>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="image-input" accept="image/*" class="dropzone-input">
+            <div class="dropzone-copy" id="dropzone-copy">
+              <strong>Choose an image</strong> or drop one here
+              <span class="dropzone-sub">PNG, JPEG, WebP, GIF, or SVG — automatically resized to fit the tape height</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-options">
+          <div class="field">
+            <label for="dither-select">Conversion style</label>
+            <select id="dither-select" name="dither">
+              <option value="atkinson" selected>Atkinson dither (best for photos &amp; illustrations)</option>
+              <option value="floyd_steinberg">Floyd-Steinberg dither (smooth shading)</option>
+              <option value="threshold">Sharp black &amp; white (best for logos &amp; icons)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="slider-header">
+              <label for="threshold-range">Darkness</label>
+              <span id="threshold-value" class="tabular">128</span>
+            </div>
+            <input type="range" id="threshold-range" name="threshold" min="20" max="235" value="128">
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="invert-check" name="invert">
+            <span>Invert black and white</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tape width</label>
+        <div class="tape-grid" role="radiogroup" aria-label="Tape width">
+          <% @tapes.each do |tape| %>
+            <label class="tape-option">
+              <input
+                type="radio"
+                name="tape_width"
+                value="<%= tape.width %>"
+                <%= tape.width == @default_tape_width ? "checked" : "" %>
+              >
+              <span class="tape-pill"><%= tape.label %></span>
+            </label>
+          <% end %>
+        </div>
+        <p class="cartridge-note" id="cartridge-note">
+          Check that <strong><%= @default_tape_width.to_i == @default_tape_width ? @default_tape_width.to_i : @default_tape_width %>mm</strong> tape is loaded — the printer does not report its cartridge size.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="print-btn" id="print-btn" disabled>Print label</button>
+        <div class="feedback" id="print-feedback" role="status" aria-live="polite" hidden></div>
+      </div>
+    </form>
+
+    <section class="recent" id="recent-section" hidden>
+      <div class="recent-header">
+        <h2>Recent labels</h2>
+        <button type="button" class="text-btn" id="clear-recent">Clear</button>
+      </div>
+      <div class="recent-list" id="recent-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
