@@ -4,6 +4,7 @@ BUNDLE_PATH = "vendor/bundle"
 
 [tools]
 ruby = "4.0"
+gitleaks = "8.30.1"
 jactionlint = "2.2.0"
 
 [deps.bundler]

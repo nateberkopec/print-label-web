@@ -37,12 +37,18 @@ jobs:
           install: true
 
       - name: Install dependencies
+        env:
+          MISE_EXPERIMENTAL: "1"
         run: mise deps
 
       - name: Run linters
+        env:
+          MISE_EXPERIMENTAL: "1"
         run: mise run lint
 
       - name: Run tests
+        env:
+          MISE_EXPERIMENTAL: "1"
         run: mise run test
 
   deploy:
