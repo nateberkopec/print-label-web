@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#252a30"/>
+  <!-- Printer body -->
+  <rect x="88" y="168" width="336" height="204" rx="28" fill="#353c45" stroke="#4d5764" stroke-width="6"/>
+  <!-- Top paper slot -->
+  <rect x="148" y="100" width="216" height="92" rx="14" fill="#eceff1"/>
+  <!-- Output label strip -->
+  <rect x="116" y="256" width="280" height="84" rx="14" fill="#ffffff"/>
+  <!-- Label text bars -->
+  <rect x="144" y="282" width="140" height="14" rx="7" fill="#1a1d21"/>
+  <rect x="144" y="308" width="92" height="10" rx="5" fill="#5b6570"/>
+  <!-- Cobalt accent badge / print indicator -->
+  <circle cx="352" cy="298" r="18" fill="#1e56a0"/>
+  <circle cx="384" cy="204" r="10" fill="#1f7a5a"/>
+</svg>

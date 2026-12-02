@@ -103,4 +103,25 @@ class ServerTest < Minitest::Test
 
     assert_equal 400, last_response.status
   end
+
+  def test_pwa_manifest_and_assets_are_served
+    get "/"
+    assert_includes last_response.body, 'rel="manifest" href="/manifest.webmanifest"'
+    assert_includes last_response.body, 'name="apple-mobile-web-app-capable" content="yes"'
+    assert_includes last_response.body, 'rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png"'
+
+    get "/manifest.webmanifest"
+    assert_equal 200, last_response.status
+    manifest = JSON.parse(last_response.body)
+    assert_equal "standalone", manifest["display"]
+    assert_equal "Labels", manifest["short_name"]
+
+    get "/sw.js"
+    assert_equal 200, last_response.status
+
+    %w[/icons/icon.svg /icons/icon-180.png /icons/icon-192.png /icons/icon-512.png].each do |path|
+      get path
+      assert_equal 200, last_response.status, "Expected 200 for #{path}"
+    end
+  end
 end
