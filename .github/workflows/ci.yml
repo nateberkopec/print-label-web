@@ -53,7 +53,7 @@ jobs:
 
   publish:
     needs: [ci]
-    uses: nateberkopec/homelab-app/.github/workflows/publish.yml@d8ebc47c796964da3cdb7dd4fd6da3f69ce3b038 # main
+    uses: nateberkopec/homelab-app/.github/workflows/publish.yml@4f44c8aaa72a5375d1a97eb7bed1fefaa18e81fd # main
     permissions:
       contents: read
       packages: write
