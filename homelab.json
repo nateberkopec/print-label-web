@@ -1,0 +1,6 @@
+{
+  "port": 4567,
+  "health_path": "/health",
+  "secrets": [],
+  "data": false
+}
